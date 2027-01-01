@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戀愛家教</title>
+<meta name="description" content="上傳 LINE 聊天記錄，得到附有對話原文的戀愛諮詢報告：誰比較主動、對方在意什麼、下一步可以怎麼說。">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wide">
+  <a class="brand" href="#/"><img src="/static/icon.svg" alt="" width="30" height="30">戀愛家教</a>
+  <nav aria-label="主選單">
+    <a href="#/sample">看範例</a>
+    <a href="#/home/privacy" class="roomy">隱私</a>
+    <a href="#/home/faq" class="roomy">常見問題</a>
+    <a href="#/chats">我的聊天</a>
+    <a href="#/start" class="roomy">自動分析</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<div id="home" hidden>
+
+<section class="hero"><div class="wide split">
+  <div>
+    <h1>讀懂你們的<br>LINE 對話</h1>
+    <p class="lead">上傳聊天記錄，戀愛家教會整理誰比較主動、對方在意什麼、哪些話可能造成壓力，再告訴你下一步可以怎麼說。</p>
+    <p class="lead strong">每個判斷都附上原文和時間。</p>
+    <div class="cta">
+      <button class="primary big" data-add>分析我的聊天</button>
+      <a class="button big" href="#/sample">先看範例報告</a>
+    </div>
+  </div>
+  <figure class="marked">
+    <div class="paper">
+      <p class="paper-title">小晴</p>
+      <div id="demo-chat" class="bubbles"></div>
+    </div>
+    <div class="note" id="demo-note" aria-live="polite"></div>
+    <figcaption>虛構的範例對話。點劃線的句子，看家教怎麼讀。</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wide">
+  <h2>你心裡的問題，報告會直接回答</h2>
+  <p class="sub">以下回答都來自虛構的範例。點時間可以看那句話的前後文。</p>
+  <div class="answers" id="answers"></div>
+  <p class="after"><a class="button" href="#/sample/report/report">讀完整的範例報告</a></p>
+</div></section>
+
+<section class="band tint" id="how"><div class="wide">
+  <h2>從 LINE 到報告，三個步驟</h2>
+  <ol class="steps">
+    <li><h3>匯出一段聊天</h3>
+      <p>手機：打開聊天室選單，選「設定」，再選「傳送聊天記錄」。</p>
+      <p>電腦：打開聊天室選單，選「儲存聊天」。在這台 Mac 上，也可以輸入名稱，由程式代你操作。</p></li>
+    <li><h3>加入後馬上看數據</h3>
+      <p>訊息量、誰主動開話題、回覆時間、最常聊天的時段。這一步在這台電腦上計算，不會送出任何對話。</p></li>
+    <li><h3>同意後產生報告</h3>
+      <p>看清楚會送出什麼，勾選同意才開始。完成後，每處引用都會和原文核對一次。</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="privacy"><div class="wide">
+  <h2>你的對話去了哪裡</h2>
+  <div class="flow">
+    <div class="place"><h3>這台電腦</h3><ul>
+      <li>聊天記錄和原始檔</li><li>互動數據與圖表</li><li>所有報告</li></ul>
+      <p>只有這台電腦能打開這個網站。每個聊天都能單獨永久刪除。</p></div>
+    <div class="gate"><span>只有你勾選同意時</span></div>
+    <div class="place out"><h3>戀愛家教的伺服器和 Claude</h3><ul>
+      <li>這個聊天的文字內容，包含對方說的話</li><li>互動數據</li></ul>
+      <p>電話、信箱和完整網址會先移除。伺服器只負責轉送，不會存下聊天或報告。Anthropic 會保留資料 30 天。</p></div>
+  </div>
+  <p class="callout">聊天裡也有另一個人的私事。建議先取得對方同意，也不要把報告轉傳出去。</p>
+</div></section>
+
+<section class="band ink"><div class="wide split">
+  <h2>家教不會做的事</h2>
+  <ul class="wont">
+    <li><strong>不教操控。</strong>沒有試探、製造嫉妒或讓人上鉤的話術。</li>
+    <li><strong>不幫你說服已經拒絕的人。</strong>對方說不，報告會建議你接受。</li>
+    <li><strong>不替對方下結論。</strong>推測會標明是推測，證據不夠就直說。</li>
+    <li><strong>不假裝看得到全部。</strong>通話、見面、圖片和影片的內容，都不在分析裡。</li>
+  </ul>
+</div></section>
+
+<section class="band" id="faq"><div class="wide split">
+  <h2>常見問題</h2>
+  <div>
+    <details><summary>對方會知道我用了這個嗎？</summary><p>上傳文字檔不會傳送任何訊息。如果讓程式從 Mac 的 LINE 自動讀取，它會打開聊天室，未讀訊息會變成已讀，對方看得到。</p></details>
+    <details><summary>要付費或準備金鑰嗎？</summary><p>不用。AI 分析的費用由戀愛家教支付，使用者不需要 Claude 帳號或金鑰。</p></details>
+    <details><summary>分析會準嗎？</summary><p>數據是直接計算的。報告是 AI 的解讀，可能有誤，所以會附上原文讓你自己判斷，對不上的引用也會列出來。你對這段關係的了解，仍然比報告重要。</p></details>
+    <details><summary>可以分析群組嗎？</summary><p>目前只支援兩個人的聊天。</p></details>
+    <details><summary>圖片和影片會被分析嗎？</summary><p>不會。LINE 匯出的文字檔只有「圖片」「影片」這樣的標記，沒有檔案本身。</p></details>
+    <details><summary>再匯出一次，會變成兩份嗎？</summary><p>不會。同一個對象會自動合併，只補上新的訊息。之前的報告也會保留。</p></details>
+  </div>
+</div></section>
+
+<section class="hero closing"><div class="wide">
+  <h2>先從一段聊天開始</h2>
+  <div class="cta"><button class="primary big" data-add>分析我的聊天</button></div>
+</div></section>
+</div>
+
+<div id="view" aria-live="polite"></div>
+</main>
+
+<footer><div class="wide">
+  <p class="links"><a href="#/home/how">怎麼使用</a><a href="#/home/privacy">隱私</a><a href="#/home/faq">常見問題</a><a href="#/sample">看範例</a></p>
+  <p><strong>戀愛家教</strong>是獨立製作的工具，與 LINE 官方沒有關係。</p>
+  <p>報告是溝通建議，不是心理諮商。如果你在關係裡遇到暴力、威脅或控制，可以撥打 113 保護專線。</p>
+</div></footer>
+
+<dialog id="add-dialog" aria-labelledby="add-title">
+  <form method="dialog" class="close-row"><h2 id="add-title">加入一段聊天</h2><button class="quiet">關閉</button></form>
+  <section>
+    <h3>上傳文字檔</h3>
+    <p class="hint">LINE「傳送聊天記錄」（手機）或「儲存聊天」（電腦）產生的檔案。</p>
+    <label class="drop" id="drop"><strong>選擇檔案</strong><span>或拖曳到這裡</span><input type="file" id="file" accept=".txt,text/plain"></label>
+    <div id="upload-result"></div>
+  </section>
+  <section id="line-section" hidden>
+    <h3>從這台 Mac 的 LINE 讀取</h3>
+    <p class="hint">由程式操作 LINE，自動儲存聊天。</p>
+    <p><a class="button" id="go-start" href="#/start">到自動分析頁</a></p>
+  </section>
+  <p class="error" id="add-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="consent-dialog" aria-labelledby="consent-title">
+  <h2 id="consent-title"></h2>
+  <div id="consent-body"></div>
+  <label class="check"><input type="checkbox" id="consent-check"><span id="consent-label"></span></label>
+  <div id="consent-message" role="status"></div>
+  <div class="actions"><button class="quiet" id="consent-cancel">取消</button><button class="primary" id="consent-ok" disabled></button></div>
+</dialog>
+
+<dialog id="context-dialog" aria-labelledby="context-title">
+  <form method="dialog" class="close-row"><h2 id="context-title">對話原文</h2><button class="quiet">關閉</button></form>
+  <div id="context-body" class="bubbles" tabindex="0"></div>
+</dialog>
+</body>
+</html>

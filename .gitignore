@@ -1,0 +1,18 @@
+# 私人聊天記錄與編譯產物，不可上傳
+data/
+測試匯出/
+line_export/.build/
+__pycache__/
+.env*
+*.pem
+*.key
+node_modules/
+# LINE 匯出檔、報告和壓縮檔，避免不小心從別的資料夾加進來
+\[LINE\]*.txt
+line-export-*.txt
+諮詢報告_*
+*.zip
+.venv/
+.DS_Store
+mac_app/*.app/
+.manus/
