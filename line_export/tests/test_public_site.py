@@ -180,7 +180,7 @@ import { createServer } from "node:http";
 const { createReportApi } = await import(process.argv[2]);
 const reply = { stop_reason: "end_turn", content: [{ type: "text", text: "# 報告" }], usage: {} };
 const wait = (r) => setTimeout(r, 120, reply);
-const client = { beta: { messages: { stream: () => ({ finalMessage: () => new Promise(wait) }) } } };
+const client = { beta: { messages: { stream: () => ({ on: (_, listen) => listen("", "字".repeat(1000)), finalMessage: () => new Promise(wait) }) } } };
 const api = createReportApi({ client, code: "internal-test-2027", log: () => {}, heartbeat: 20 });
 const server = createServer(api).listen(0, "127.0.0.1", () => console.log(server.address().port));
 """
@@ -192,7 +192,9 @@ const server = createServer(api).listen(0, "127.0.0.1", () => console.log(server
             try:
                 with mock.patch.object(advisor, "REPORT_SITE", f"http://127.0.0.1:{server.stdout.readline().strip()}"):
                     advisor.check_code("internal-test-2027")
-                    self.assertEqual(advisor.site_report(messages, "阿哲", "Amy Lin", "internal-test-2027"), "# 報告")
+                    seen = []
+                    self.assertEqual(advisor.site_report(messages, "阿哲", "Amy Lin", "internal-test-2027", seen.append), "# 報告")
+                    self.assertEqual(seen, [25])
                     with self.assertRaisesRegex(advisor.AdvisorError, "通行碼不正確"):
                         advisor.check_code("wrong")
                     with self.assertRaisesRegex(advisor.AdvisorError, "兩個人"):
@@ -203,6 +205,10 @@ const server = createServer(api).listen(0, "127.0.0.1", () => console.log(server
         with mock.patch.object(advisor, "REPORT_SITE", "http://127.0.0.1:9"):
             with self.assertRaisesRegex(advisor.AdvisorError, "連線中斷"):
                 advisor.check_code("x")
+
+    def test_waiting_screen_is_the_same_on_both_pages(self):
+        ours = (ROOT / "line_export/static/progress.js").read_text(encoding="utf-8")
+        self.assertEqual(version_site.plain((SITE / "progress.js").read_text(encoding="utf-8")), ours)
 
     def test_manus_server(self):
         done = subprocess.run(["node", "--test", "server/report.test.js"], cwd=SITE, text=True, capture_output=True)

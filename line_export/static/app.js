@@ -1,6 +1,7 @@
 import { $, api, askConsent, chatSource, day, el, errorText, finishJob, linkCitations, SAMPLE, showContext } from "./ui.js";
 import { busiestHour, hourlyChart, weeklyChart } from "./charts.js";
 import { buildHome } from "./home.js";
+import { waiting } from "./progress.js";
 import { showStart } from "./start.js";
 
 const view = $("view"), home = $("home");
@@ -90,15 +91,16 @@ function reportsBlock(chat, source) {
     });
     if (!started) return;
     button.disabled = true;
-    message.replaceChildren(el("p", { class: "working" }, "正在分析，可能需要幾分鐘。可以先看別的頁面。"));
+    const wait = waiting("可以先看別的頁面，但不要結束小幫手，也不要讓電腦睡眠。");
+    message.replaceChildren(wait.node);
     try {
-      const done = await finishJob(started.job);
+      const done = await finishJob(started.job, wait.update);
       // 使用者可能已離開，只有還在這一頁時才自動打開報告
       if (message.isConnected) location.hash = reportHash(source, done.report);
     } catch (e) {
       message.replaceChildren(errorText(e));
       button.disabled = false;
-    }
+    } finally { wait.stop(); }
   }
   return el("section", { class: "block" }, el("h2", {}, "諮詢報告"), list, button, message);
 }

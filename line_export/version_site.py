@@ -15,7 +15,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "public-site"
 ASSETS = ["app.css", "app.js", "charts.js", "core.js", "device.js", "home.js", "icon.svg",
-          "markdown.js", "mine.js", "report.html", "sample-data.json", "start.js",
+          "markdown.js", "mine.js", "progress.js", "report.html", "sample-data.json", "start.js",
           "start-mac.js", "start-phone.js", "start-windows.js", "ui.js"]
 PAGES = ["index.html", "manus-routes.json"]
 REFERENCE = re.compile(r"(\./(?:%s))(?:\?v=[0-9a-f]+)?(?=[\"'])" % "|".join(map(re.escape, ASSETS)))

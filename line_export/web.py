@@ -250,7 +250,7 @@ def start_job(chat: str, work) -> dict:
 
     def run():
         try:
-            result = {"state": "done", **work()}
+            result = {"state": "done", **work(lambda percent: jobs[job_id].update(progress=percent))}
         except line_tool.ERRORS as e:
             result = {"state": "failed", "detail": str(e)}
         except Exception:
@@ -285,10 +285,10 @@ def create_report(name: str, body: ReportRequest):
         raise HTTPException(400, "需要先同意把對話送到 Claude。")
     advisor.check_code(body.code)
 
-    def work():
+    def work(progress):
         messages = line_tool.load(name)
         me, other = stats.participants(messages, name)
-        text = advisor.site_report(messages, me, other, body.code)
+        text = advisor.site_report(messages, me, other, body.code, progress)
         text, total, bad = advisor.finish(text, messages)
         path = line_tool.save_report(name, text)
         return {"report": path.name, "citations": total, "unverified": bad}
@@ -357,7 +357,7 @@ def line_export(body: LineExport):
         raise HTTPException(400, "需要先同意操作 LINE。")
     line_tool.chat_dir(body.name)
 
-    def work():
+    def work(_):
         with line_lock:
             similar = line_tool.export(body.name, [])
         return {"similar": similar} if similar else {"name": line_tool.chat_dir(body.name).name}

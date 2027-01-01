@@ -275,6 +275,19 @@ input:not([type=checkbox], [type=file]) {
 .error { color: var(--danger); margin-top: 14px; white-space: pre-line; }
 .working { margin-top: 12px; color: var(--muted); }
 
+/* 等待報告 */
+.waiting { margin-top: 14px; padding: 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
+.waiting-head { display: flex; gap: 14px; align-items: center; } .waiting-head .hint { display: block; margin: 0; font-size: .92rem; }
+.waiting p.hint { margin: 10px 0 0; }
+.spinner { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--me); animation: spin .9s linear infinite; }
+.bar { height: 8px; margin-top: 14px; border-radius: 4px; overflow: hidden; background: var(--line); }
+.bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--me); transition: width .6s ease-out; }
+.bar.reading i { width: 30%; animation: slide 1.6s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@keyframes breathe { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .bar.reading i { animation: breathe 2s ease-in-out infinite; } }
+
 @media (min-width: 720px) {
   .answers > div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -182,15 +182,25 @@ def check_citations(report: str, messages: list[Message]) -> tuple[int, list[str
     return total, list(dict.fromkeys(problems))
 
 
-def ask_site(path: str, body: dict) -> dict:
+def ask_site(path: str, body: dict, progress=lambda percent: None) -> dict:
     import httpx
 
+    result = None
     try:
-        # 等待報告時網站每 10 秒會送一個空行，所以 60 秒沒有動靜才算斷線
-        reply = httpx.post(REPORT_SITE + path, json=body, timeout=60)
-        result = json.loads(reply.text.strip())
+        # 每行是一個 JSON：等待報告時回報進度，最後一行是結果。
+        # 網站每 10 秒會送一個空行，所以 60 秒沒有動靜才算斷線
+        with httpx.stream("POST", REPORT_SITE + path, json=body, timeout=60) as reply:
+            for line in reply.iter_lines():
+                if line.strip():
+                    item = json.loads(line)
+                    if item.get("progress"):
+                        progress(item["progress"])
+                    else:
+                        result = item
     except (httpx.HTTPError, ValueError):
-        raise AdvisorError("連線中斷，沒有收到報告服務的回應。請檢查網路後再試。") from None
+        result = None
+    if result is None:
+        raise AdvisorError("連線中斷，沒有收到報告服務的回應。請檢查網路後再試。")
     if reply.status_code != 200 or result.get("detail"):
         detail = result.get("detail")
         raise AdvisorError(detail if isinstance(detail, str) else "目前無法產生報告，請稍後再試。")
@@ -202,12 +212,12 @@ def check_code(code: str) -> None:
     ask_site("/api/code", {"code": code})
 
 
-def site_report(messages: list[Message], me: str, other: str, code: str) -> str:
+def site_report(messages: list[Message], me: str, other: str, code: str, progress=lambda percent: None) -> str:
     return ask_site("/api/report", {
-        "code": code, "consent": True, "me": me, "other": other,
+        "code": code, "consent": True, "progress": True, "me": me, "other": other,
         "messages": [{"date": m.date, "time": m.time, "sender": m.sender, "text": redact(m.text), "kind": m.kind}
                      for m in messages],
-    })["report"]
+    }, progress)["report"]
 
 
 def finish(report: str, messages: list[Message]) -> tuple[str, int, int]:

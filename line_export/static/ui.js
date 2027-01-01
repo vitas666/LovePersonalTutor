@@ -30,11 +30,12 @@ export async function api(path, { method = "GET", json, form } = {}) {
   return body;
 }
 
-export async function finishJob(id) {
+export async function finishJob(id, onProgress = () => {}) {
   for (;;) {
     const job = await api(`/api/jobs/${id}`);
     if (job.state === "done") return job;
     if (job.state === "failed") throw new Error(job.detail);
+    onProgress(job.progress);
     await new Promise((r) => setTimeout(r, 1500));
   }
 }
@@ -68,7 +69,7 @@ export function askConsent({ title, points, label, action, askCode = false, run 
   check.onchange = code.oninput = () => update();
   dialog.showModal();
   return new Promise((resolve) => {
-    let result = null;
+    let result;
     ok.onclick = async () => {
       update(true);
       message.replaceChildren(askCode ? el("p", { class: "working" }, "正在核對通行碼…") : "");
@@ -76,12 +77,13 @@ export function askConsent({ title, points, label, action, askCode = false, run 
         result = await run(code.value.trim());
         if (askCode) lastCode = code.value.trim();
         dialog.close();
+        resolve(result); // 不等關閉事件，立刻顯示等待畫面
       } catch (e) { message.replaceChildren(errorText(e)); }
       update();
     };
     code.onkeydown = (e) => { if (e.key === "Enter" && !ok.disabled) ok.click(); };
     $("consent-cancel").onclick = () => dialog.close();
-    dialog.onclose = () => resolve(result);
+    dialog.onclose = () => resolve(null);
   });
 }
 
